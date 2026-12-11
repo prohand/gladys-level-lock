@@ -1,6 +1,6 @@
 {
   "name": "gladys-level-lock",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Level smart locks for Gladys Assistant, through the Level cloud.",
   "type": "module",

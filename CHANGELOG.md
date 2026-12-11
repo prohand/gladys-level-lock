@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-11
+
 ### Added
 
 - First version of the Level Lock integration, created from the Gladys JavaScript template.
@@ -30,4 +32,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, weather example and their manifest entries, tests and documentation.
 
-[Unreleased]: https://github.com/prohand/gladys-level-lock/commits/main
+[Unreleased]: https://github.com/prohand/gladys-level-lock/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/prohand/gladys-level-lock/releases/tag/v1.1.0
