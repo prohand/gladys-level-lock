@@ -3,101 +3,186 @@
   "type": "device",
   "name": "Level Lock",
   "description": {
-    "en": "Serrures Level",
-    "fr": "Intégration Level Lock pour Gladys Assistant.",
-    "de": "Level Lock-Integration für Gladys Assistant.",
-    "es": "Integración de Level Lock para Gladys Assistant."
+    "en": "Lock, unlock and monitor your Level smart locks through the Level cloud.",
+    "fr": "Verrouillez, déverrouillez et surveillez vos serrures connectées Level via le cloud Level.",
+    "de": "Level-Smart-Locks über die Level-Cloud ver- und entriegeln und überwachen.",
+    "es": "Cierre, abra y supervise sus cerraduras inteligentes Level desde la nube Level."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/prohand/gladys-level-lock:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-level-lock/main/cover.png",
   "categories": ["security"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Your Level account",
+        "fr": "Votre compte Level",
+        "de": "Ihr Level-Konto",
+        "es": "Su cuenta Level"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with the account of the Level Home app (owner or admin). Locking and unlocking need a Level Connect (Wi-Fi bridge); without one, Gladys shows the state only. The Level cloud API is unofficial and may change.",
+        "fr": "Connectez-vous avec le compte de l'appli Level Home (propriétaire ou administrateur). Verrouiller et déverrouiller demandent un Level Connect (pont Wi-Fi) ; sans lui, Gladys affiche seulement l'état. L'API cloud de Level n'est pas officielle et peut changer.",
+        "de": "Melden Sie sich mit dem Konto der Level-Home-App an (Eigentümer oder Admin). Ver- und Entriegeln erfordern ein Level Connect (WLAN-Bridge); ohne es zeigt Gladys nur den Status. Die Level-Cloud-API ist inoffiziell und kann sich ändern.",
+        "es": "Inicie sesión con la cuenta de la app Level Home (propietario o administrador). Cerrar y abrir requieren un Level Connect (puente Wi-Fi); sin él, Gladys solo muestra el estado. La API en la nube de Level no es oficial y puede cambiar."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://level.co/products/connect-wifi-bridge/",
+          "label": {
+            "en": "Level Connect",
+            "fr": "Level Connect",
+            "de": "Level Connect",
+            "es": "Level Connect"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email or phone number",
+        "fr": "Email ou numéro de téléphone",
+        "de": "E-Mail oder Telefonnummer",
+        "es": "Email o número de teléfono"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "The sign-in of your Level account. A phone number in international format (+1...).",
+        "fr": "L'identifiant de votre compte Level. Un numéro au format international (+33...).",
+        "de": "Die Anmeldung Ihres Level-Kontos. Telefonnummer im internationalen Format (+49...).",
+        "es": "El usuario de su cuenta Level. Un número en formato internacional (+34...)."
+      },
+      "placeholder": {
+        "en": "e.g. me@example.com",
+        "fr": "ex. moi@exemple.fr",
+        "de": "z. B. ich@beispiel.de",
+        "es": "p. ej. yo@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "description": {
+        "en": "Kept by Gladys: it also decrypts the key that signs the lock commands. Never sent in clear to Level.",
+        "fr": "Conservé par Gladys : il déchiffre aussi la clé qui signe les commandes. Jamais envoyé en clair à Level.",
+        "de": "Von Gladys gespeichert: Es entschlüsselt auch den Schlüssel, der die Befehle signiert. Nie im Klartext an Level gesendet.",
+        "es": "Guardada por Gladys: también descifra la clave que firma los comandos. Nunca se envía en claro a Level."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the state of the locks is read from the Level cloud, in seconds.",
+        "fr": "Fréquence de lecture de l'état des serrures dans le cloud Level, en secondes.",
+        "de": "Wie oft der Zustand der Schlösser aus der Level-Cloud gelesen wird, in Sekunden.",
+        "es": "Frecuencia de lectura del estado de las cerraduras en la nube Level, en segundos."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
+      "default": 60,
+      "min": 30,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
     },
     {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "send_2fa_code",
+      "label": {
+        "en": "Send the verification code",
+        "fr": "Envoyer le code",
+        "de": "Code senden",
+        "es": "Enviar el código"
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
-          "key": "device",
+          "key": "method",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Send it by",
+            "fr": "L'envoyer par",
+            "de": "Senden per",
+            "es": "Enviarlo por"
+          },
+          "required": true,
+          "default": "email",
+          "options": [
+            {
+              "value": "email",
+              "label": {
+                "en": "Email",
+                "fr": "Email",
+                "de": "E-Mail",
+                "es": "Email"
+              }
+            },
+            {
+              "value": "phone",
+              "label": {
+                "en": "Text message",
+                "fr": "SMS",
+                "de": "SMS",
+                "es": "SMS"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "confirm_2fa_code",
+      "label": {
+        "en": "Confirm the code",
+        "fr": "Valider le code",
+        "de": "Code bestätigen",
+        "es": "Validar el código"
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "code",
+          "type": "string",
+          "label": {
+            "en": "Verification code",
+            "fr": "Code reçu",
+            "de": "Bestätigungscode",
+            "es": "Código recibido"
+          },
+          "placeholder": {
+            "en": "e.g. 123456",
+            "fr": "ex. 123456",
+            "de": "z. B. 123456",
+            "es": "p. ej. 123456"
+          },
           "required": true
         }
       ]
@@ -105,75 +190,470 @@
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "lock_operated",
+      "label": {
+        "en": "Lock locked or unlocked",
+        "fr": "Serrure verrouillée ou déverrouillée",
+        "de": "Schloss ver- oder entriegelt",
+        "es": "Cerradura cerrada o abierta"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A Level lock was locked or unlocked outside Gladys, with how (keypad, by hand, auto-lock...).",
+        "fr": "Une serrure Level a été verrouillée ou déverrouillée hors de Gladys, avec le moyen (clavier, main, auto...).",
+        "de": "Ein Level-Schloss wurde außerhalb von Gladys ver- oder entriegelt, mit dem Weg (Tastenfeld, Hand, Auto...).",
+        "es": "Una cerradura Level se cerró o abrió fuera de Gladys, con el medio (teclado, mano, automático...)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Lock",
+            "fr": "Serrure",
+            "de": "Schloss",
+            "es": "Cerradura"
+          }
         },
         {
-          "key": "target",
+          "key": "operation",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Operation",
+            "fr": "Opération",
+            "de": "Vorgang",
+            "es": "Operación"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "locked",
+              "label": {
+                "en": "Locked",
+                "fr": "Verrouillée",
+                "de": "Verriegelt",
+                "es": "Cerrada"
+              }
+            },
+            {
+              "value": "unlocked",
+              "label": {
+                "en": "Unlocked",
+                "fr": "Déverrouillée",
+                "de": "Entriegelt",
+                "es": "Abierta"
+              }
+            }
+          ]
+        },
+        {
+          "key": "source",
+          "type": "multi_select",
+          "label": {
+            "en": "How",
+            "fr": "Moyen",
+            "de": "Wie",
+            "es": "Cómo"
+          },
+          "options": [
+            {
+              "value": "manual",
+              "label": {
+                "en": "By hand (thumb turn, key)",
+                "fr": "À la main (bouton, clé)",
+                "de": "Von Hand (Knauf, Schlüssel)",
+                "es": "A mano (pomo, llave)"
+              }
+            },
+            {
+              "value": "keypad",
+              "label": {
+                "en": "Keypad",
+                "fr": "Clavier",
+                "de": "Tastenfeld",
+                "es": "Teclado"
+              }
+            },
+            {
+              "value": "touch",
+              "label": {
+                "en": "Touch",
+                "fr": "Toucher",
+                "de": "Berührung",
+                "es": "Toque"
+              }
+            },
+            {
+              "value": "auto_lock",
+              "label": {
+                "en": "Auto-lock",
+                "fr": "Verrouillage automatique",
+                "de": "Automatische Verriegelung",
+                "es": "Cierre automático"
+              }
+            },
+            {
+              "value": "app",
+              "label": {
+                "en": "Level app (Bluetooth)",
+                "fr": "Appli Level (Bluetooth)",
+                "de": "Level-App (Bluetooth)",
+                "es": "App Level (Bluetooth)"
+              }
+            },
+            {
+              "value": "remote",
+              "label": {
+                "en": "Remote (cloud, Gladys)",
+                "fr": "À distance (cloud, Gladys)",
+                "de": "Aus der Ferne (Cloud, Gladys)",
+                "es": "A distancia (nube, Gladys)"
+              }
+            },
+            {
+              "value": "nfc",
+              "label": {
+                "en": "NFC key card",
+                "fr": "Badge NFC",
+                "de": "NFC-Karte",
+                "es": "Tarjeta NFC"
+              }
+            },
+            {
+              "value": "smart_home",
+              "label": {
+                "en": "Smart home (HomeKit, Matter, voice...)",
+                "fr": "Maison connectée (HomeKit, Matter, voix...)",
+                "de": "Smart Home (HomeKit, Matter, Sprache...)",
+                "es": "Hogar conectado (HomeKit, Matter, voz...)"
+              }
+            },
+            {
+              "value": "unknown",
+              "label": {
+                "en": "Unknown",
+                "fr": "Inconnu",
+                "de": "Unbekannt",
+                "es": "Desconocido"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "operation",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Operation (locked / unlocked)",
+            "fr": "Opération (locked / unlocked)",
+            "de": "Vorgang (locked / unlocked)",
+            "es": "Operación (locked / unlocked)"
+          }
+        },
+        {
+          "key": "source",
+          "type": "string",
+          "label": {
+            "en": "How",
+            "fr": "Moyen",
+            "de": "Wie",
+            "es": "Cómo"
+          }
+        },
+        {
+          "key": "lock_name",
+          "type": "string",
+          "label": {
+            "en": "Lock name",
+            "fr": "Nom de la serrure",
+            "de": "Name des Schlosses",
+            "es": "Nombre de la cerradura"
+          }
+        }
+      ]
+    },
+    {
+      "key": "lock_jammed",
+      "label": {
+        "en": "Lock jammed",
+        "fr": "Serrure bloquée",
+        "de": "Schloss blockiert",
+        "es": "Cerradura atascada"
+      },
+      "description": {
+        "en": "The bolt stopped halfway: the door is not secured.",
+        "fr": "Le pêne s'est arrêté à mi-course : la porte n'est pas sécurisée.",
+        "de": "Der Riegel blieb auf halbem Weg stehen: die Tür ist nicht gesichert.",
+        "es": "El pestillo se detuvo a medio camino: la puerta no está asegurada."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Lock",
+            "fr": "Serrure",
+            "de": "Schloss",
+            "es": "Cerradura"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "lock_name",
+          "type": "string",
+          "label": {
+            "en": "Lock name",
+            "fr": "Nom de la serrure",
+            "de": "Name des Schlosses",
+            "es": "Nombre de la cerradura"
+          }
+        }
+      ]
+    },
+    {
+      "key": "battery_low",
+      "label": {
+        "en": "Lock battery low",
+        "fr": "Pile de serrure faible",
+        "de": "Schlossbatterie schwach",
+        "es": "Batería de cerradura baja"
+      },
+      "description": {
+        "en": "A Level lock reports a low battery: replace it soon.",
+        "fr": "Une serrure Level signale une pile faible : remplacez-la bientôt.",
+        "de": "Ein Level-Schloss meldet eine schwache Batterie: bald ersetzen.",
+        "es": "Una cerradura Level indica batería baja: cámbiela pronto."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Lock",
+            "fr": "Serrure",
+            "de": "Schloss",
+            "es": "Cerradura"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "lock_name",
+          "type": "string",
+          "label": {
+            "en": "Lock name",
+            "fr": "Nom de la serrure",
+            "de": "Name des Schlosses",
+            "es": "Nombre de la cerradura"
+          }
+        }
+      ]
+    },
+    {
+      "key": "bridge_offline",
+      "label": {
+        "en": "Level Connect offline",
+        "fr": "Level Connect hors ligne",
+        "de": "Level Connect offline",
+        "es": "Level Connect sin conexión"
+      },
+      "description": {
+        "en": "The Wi-Fi bridge of a lock stopped answering: the lock cannot be operated remotely.",
+        "fr": "Le pont Wi-Fi d'une serrure ne répond plus : elle ne peut plus être commandée à distance.",
+        "de": "Die WLAN-Bridge eines Schlosses antwortet nicht mehr: keine Fernsteuerung möglich.",
+        "es": "El puente Wi-Fi de una cerradura ya no responde: no se puede accionar a distancia."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Lock",
+            "fr": "Serrure",
+            "de": "Schloss",
+            "es": "Cerradura"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "lock_name",
+          "type": "string",
+          "label": {
+            "en": "Lock name",
+            "fr": "Nom de la serrure",
+            "de": "Name des Schlosses",
+            "es": "Nombre de la cerradura"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "operate_lock",
+      "label": {
+        "en": "Lock or unlock a Level lock",
+        "fr": "Verrouiller ou déverrouiller une serrure Level",
+        "de": "Level-Schloss ver- oder entriegeln",
+        "es": "Cerrar o abrir una cerradura Level"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Sends the command through the Level Connect and waits for the lock's answer.",
+        "fr": "Envoie la commande via le Level Connect et attend la réponse de la serrure.",
+        "de": "Sendet den Befehl über das Level Connect und wartet auf die Antwort des Schlosses.",
+        "es": "Envía la orden a través del Level Connect y espera la respuesta de la cerradura."
+      },
+      "timeout_seconds": 90,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Lock",
+            "fr": "Serrure",
+            "de": "Schloss",
+            "es": "Cerradura"
+          },
           "required": true
+        },
+        {
+          "key": "operation",
+          "type": "select",
+          "label": {
+            "en": "Operation",
+            "fr": "Opération",
+            "de": "Vorgang",
+            "es": "Operación"
+          },
+          "required": true,
+          "default": "lock",
+          "options": [
+            {
+              "value": "lock",
+              "label": {
+                "en": "Lock",
+                "fr": "Verrouiller",
+                "de": "Verriegeln",
+                "es": "Cerrar"
+              }
+            },
+            {
+              "value": "unlock",
+              "label": {
+                "en": "Unlock",
+                "fr": "Déverrouiller",
+                "de": "Entriegeln",
+                "es": "Abrir"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "success",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Done",
+            "fr": "Effectué",
+            "de": "Ausgeführt",
+            "es": "Realizado"
+          }
+        },
+        {
+          "key": "locked",
+          "type": "boolean",
+          "label": {
+            "en": "Locked afterwards",
+            "fr": "Verrouillée ensuite",
+            "de": "Danach verriegelt",
+            "es": "Cerrada después"
+          }
+        },
+        {
+          "key": "result",
+          "type": "string",
+          "label": {
+            "en": "Lock answer (success, door_open...)",
+            "fr": "Réponse de la serrure (success, door_open...)",
+            "de": "Antwort des Schlosses (success, door_open...)",
+            "es": "Respuesta de la cerradura (success, door_open...)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "check_locks",
+      "label": {
+        "en": "Check that every lock is locked",
+        "fr": "Vérifier que tout est verrouillé",
+        "de": "Prüfen, ob alles verriegelt ist",
+        "es": "Comprobar que todo está cerrado"
+      },
+      "description": {
+        "en": "Reads the Level cloud now and tells which locks are not locked.",
+        "fr": "Lit le cloud Level maintenant et indique les serrures non verrouillées.",
+        "de": "Liest jetzt die Level-Cloud und nennt die nicht verriegelten Schlösser.",
+        "es": "Lee ahora la nube Level e indica las cerraduras sin cerrar."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "all_locked",
+          "type": "boolean",
+          "label": {
+            "en": "All locked",
+            "fr": "Tout verrouillé",
+            "de": "Alles verriegelt",
+            "es": "Todo cerrado"
+          }
+        },
+        {
+          "key": "not_locked_count",
+          "type": "number",
+          "label": {
+            "en": "Locks not locked",
+            "fr": "Serrures non verrouillées",
+            "de": "Nicht verriegelte Schlösser",
+            "es": "Cerraduras sin cerrar"
+          }
+        },
+        {
+          "key": "not_locked_names",
+          "type": "string",
+          "label": {
+            "en": "Their names",
+            "fr": "Leurs noms",
+            "de": "Ihre Namen",
+            "es": "Sus nombres"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "locks_overview",
+      "label": {
+        "en": "Level locks",
+        "fr": "Serrures Level",
+        "de": "Level-Schlösser",
+        "es": "Cerraduras Level"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Every lock at a glance: state, doors, batteries, last activity, and a button to lock all.",
+        "fr": "Toutes les serrures d'un coup d'œil : état, portes, piles, dernière activité, et tout verrouiller.",
+        "de": "Alle Schlösser auf einen Blick: Zustand, Türen, Batterien, letzte Aktivität, alles verriegeln.",
+        "es": "Todas las cerraduras de un vistazo: estado, puertas, baterías, última actividad y cerrar todo."
+      },
+      "icon": "lock",
+      "action_timeout_seconds": 120
     }
   ]
 }

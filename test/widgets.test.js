@@ -2,70 +2,96 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { validateWidgetContent } from '@gladysassistant/integration-sdk';
 import { createFakeGladys } from '@gladysassistant/integration-sdk/testing';
-import { buildDiscoveredDevices } from '../src/devices/index.js';
-import { simulateLanSession } from '../src/devices/plug.js';
-import { DEMO_STATUS_WIDGET, WIDGETS, refreshWidgets } from '../src/widgets.js';
-import { normalizeConfig } from '../src/config.js';
+import { LOCKS_WIDGET, WIDGETS, WIDGET_ACTIONS, refreshWidgets } from '../src/widgets.js';
+import { GARAGE, createFakeLevel, lockDevice, startService } from './fake-level.js';
 
-const gladys = createFakeGladys();
-const config = normalizeConfig();
-const demoStatus = WIDGETS[DEMO_STATUS_WIDGET];
+const widget = WIDGETS[LOCKS_WIDGET];
+const getContent = (service) =>
+  widget.get(service, { settings: {}, language: 'en', units: 'metric' });
 
-// What the SDK passes to onWidgetGet, plus the config index.js adds.
-const getContent = (cfg = config) =>
-  demoStatus.get(gladys, { settings: {}, language: 'en', units: 'metric', config: cfg });
+const twoLocks = () => [
+  lockDevice({ door_sense_state: 1 }),
+  lockDevice({
+    DeviceUUID: GARAGE,
+    name: 'Garage door with a very long name that goes on and on',
+    BoltState: 0,
+    AdvertisingDataV2: { battery_level: 1 },
+  }),
+];
 
-test('the demo_status content is rendered exactly as sent', async () => {
+test('the locks_overview content is rendered exactly as sent', async () => {
+  const service = await startService(createFakeLevel({ devices: twoLocks() }), createFakeGladys());
+  const content = await getContent(service);
   // [] = nothing the core would drop, truncate or trim to the content budget.
-  assert.deepEqual(validateWidgetContent(await getContent()), []);
-});
-
-test('the degraded plug connection content is valid too', async () => {
-  simulateLanSession(false);
-  try {
-    const content = await getContent();
-    assert.deepEqual(validateWidgetContent(content), []);
-    const status = content.components.find((component) => component.type === 'status');
-    assert.ok(
-      status.items.some((item) => item.color === 'warning'),
-      'degraded shows a warning',
-    );
-  } finally {
-    simulateLanSession(true);
-  }
-});
-
-test('the live tiles reference features the integration publishes', async () => {
-  const featureIds = new Set(
-    buildDiscoveredDevices(gladys, config).flatMap((device) =>
-      device.features.map((feature) => feature.external_id),
-    ),
+  assert.deepEqual(validateWidgetContent(content), []);
+  const tiles = content.components.filter((c) => c.type === 'value');
+  assert.deepEqual(
+    tiles.map((tile) => tile.value),
+    ['1/2', 1, 1],
   );
-  const liveTiles = (await getContent()).components.filter((c) => c.device_feature);
-  assert.ok(liveTiles.length > 0, 'the template demonstrates a device-bound tile');
-  for (const tile of liveTiles) {
-    assert.ok(featureIds.has(tile.device_feature), `unknown feature ${tile.device_feature}`);
+  const status = content.components.find((c) => c.type === 'status');
+  assert.equal(status.items.length, 2);
+  assert.equal(status.items[0].value.en, 'Locked · door open');
+  assert.equal(status.items[1].value.en, 'Unlocked · door closed · low battery');
+  assert.equal(status.items[1].value.fr, 'Déverrouillée · porte fermée · pile fai…', 'fits 40');
+  const caption = content.components.find((c) => c.type === 'text');
+  assert.match(caption.text.en, /keypad/);
+});
+
+test('every language of the content fits the vocabulary', async () => {
+  const service = await startService(createFakeLevel({ devices: twoLocks() }), createFakeGladys());
+  for (const language of ['en', 'fr', 'de', 'es']) {
+    const content = await widget.get(service, { settings: {}, language, units: 'metric' });
+    assert.deepEqual(validateWidgetContent(content), [], language);
+    for (const item of content.components.find((c) => c.type === 'status').items) {
+      assert.ok(item.label.length <= 40);
+      for (const text of Object.values(item.value)) {
+        assert.ok(text.length <= 40, `${language}: "${text}"`);
+      }
+    }
   }
 });
 
-test('every button action of the content is handled and answers a short toast', async () => {
-  const buttons = (await getContent()).components.filter((c) => c.type === 'button' && c.action);
-  assert.ok(buttons.length > 0, 'the template demonstrates a widget action');
-  for (const { action } of buttons) {
-    const message = await demoStatus.action(gladys, {
-      actionKey: action.key,
-      params: action.params ?? {},
-      settings: {},
-      config,
-    });
-    assert.ok(message.en, 'the toast carries at least the mandatory `en` text');
-    assert.ok(message.en.length <= 200, 'toasts are capped at 200 characters');
+test('not configured, or no lock: a valid empty state that says why', async () => {
+  const empty = await startService(createFakeLevel(), createFakeGladys(), { email: '' });
+  const content = await getContent(empty);
+  assert.deepEqual(validateWidgetContent(content), []);
+  assert.match(content.components[0].text.en, /email and password/);
+  const noLock = await startService(createFakeLevel({ devices: [] }), createFakeGladys());
+  assert.match((await getContent(noLock)).components[0].text.en, /No lock/);
+});
+
+test('"Lock all" asks first, then locks every unlocked lock', async () => {
+  const level = createFakeLevel({ devices: twoLocks() });
+  const service = await startService(level, createFakeGladys());
+  const button = (await getContent(service)).components.find(
+    (c) => c.action?.key === WIDGET_ACTIONS.LOCK_ALL,
+  );
+  assert.equal(button.action.confirm, true);
+  const toast = await widget.action(service, { actionKey: WIDGET_ACTIONS.LOCK_ALL, params: {} });
+  assert.equal(toast.en, '1 lock(s) locked.');
+  assert.equal(level.commands.length, 1, 'the locked one is left alone');
+  const again = await widget.action(service, { actionKey: WIDGET_ACTIONS.LOCK_ALL, params: {} });
+  assert.match(again.en, /already locked/);
+});
+
+test('"Lock all" says when a lock did not confirm', async () => {
+  const level = createFakeLevel({ devices: twoLocks() });
+  const service = await startService(level, createFakeGladys());
+  level.nextTransportState = 'timeout';
+  const toast = await widget.action(service, { actionKey: WIDGET_ACTIONS.LOCK_ALL, params: {} });
+  assert.match(toast.en, /did not confirm/);
+  for (const text of Object.values(toast)) {
+    assert.ok(text.length <= 200, 'toasts are capped at 200 characters');
   }
 });
 
-test('an unknown widget action fails, so the user sees the error', async () => {
+test('refresh answers a short toast; an unknown action fails', async () => {
+  const service = await startService(createFakeLevel(), createFakeGladys());
+  const toast = await widget.action(service, { actionKey: WIDGET_ACTIONS.REFRESH, params: {} });
+  assert.match(toast.en, /Connected/);
   await assert.rejects(
-    demoStatus.action(gladys, { actionKey: 'unknown', params: {}, settings: {}, config }),
+    widget.action(service, { actionKey: 'unknown', params: {} }),
     /Unknown widget action/,
   );
 });
