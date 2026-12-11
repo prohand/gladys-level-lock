@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="534" viewBox="0 0 800 534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a2a2c"/>
+      <stop offset="1" stop-color="#111112"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8d3a8"/>
+      <stop offset="0.55" stop-color="#c3a06a"/>
+      <stop offset="1" stop-color="#8f7145"/>
+    </linearGradient>
+    <radialGradient id="face" cx="0.4" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#3a3a3d"/>
+      <stop offset="1" stop-color="#1b1b1d"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="534" fill="url(#bg)"/>
+
+  <!-- Round smart lock, seen from the front: brass ring, dark face. -->
+  <circle cx="230" cy="267" r="150" fill="url(#brass)"/>
+  <circle cx="230" cy="267" r="128" fill="url(#face)"/>
+  <circle cx="230" cy="267" r="128" fill="none" stroke="#000" stroke-opacity="0.35" stroke-width="4"/>
+
+  <!-- Padlock pictogram. -->
+  <path d="M190 250 v-30 a40 40 0 0 1 80 0 v30" fill="none" stroke="url(#brass)" stroke-width="16" stroke-linecap="round"/>
+  <rect x="170" y="245" width="120" height="96" rx="16" fill="url(#brass)"/>
+  <circle cx="230" cy="285" r="12" fill="#1b1b1d"/>
+  <rect x="225" y="290" width="10" height="28" rx="5" fill="#1b1b1d"/>
+
+  <!-- Status light: locked. -->
+  <circle cx="230" cy="380" r="6" fill="#4cd38a"/>
+
+  <text x="420" y="250" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="74" font-weight="bold" fill="#ffffff">Level</text>
+  <text x="420" y="330" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="74" font-weight="bold" fill="#e0c690">Lock</text>
+  <rect x="422" y="358" width="300" height="3" rx="1.5" fill="#c3a06a" fill-opacity="0.6"/>
+  <text x="422" y="398" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="24" fill="#bdbdc2">for Gladys Assistant</text>
+</svg>

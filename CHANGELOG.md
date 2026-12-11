@@ -13,5 +13,21 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Level Lock integration, created from the Gladys JavaScript template.
+- Level account sign-in (email or phone number, password) with two-factor authentication by email or text message; the session is kept in `/data`.
+- One device per lock of the account: lock state (controllable through a Level Connect), door open/closed (Door Sense) and low battery, refreshed from the Level cloud at a configurable interval.
+- Lock and unlock from Gladys with commands signed by the account key; an unconfirmed command is never resent.
+- Transport badge per lock: cloud, unreachable when the Level Connect is offline, degraded without a Level Connect.
+- Scene triggers: lock locked or unlocked (with how), lock jammed, lock battery low, Level Connect offline.
+- Scene actions: lock or unlock a lock, check that every lock is locked.
+- Dashboard widget "Level locks": state of every lock, open doors, low batteries, last activity, "Lock all" and "Refresh" buttons.
+- Manifest, user documentation and messages in English, French, German and Spanish; cover image drawn for the integration.
+
+### Changed
+
+- `@gladysassistant/integration-sdk` checked at its latest version (0.16.1).
+
+### Removed
+
+- The template's demo devices, weather example and their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/prohand/gladys-level-lock/commits/main

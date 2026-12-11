@@ -2,7 +2,7 @@
   "name": "gladys-level-lock",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Level smart locks for Gladys Assistant, through the Level cloud.",
   "type": "module",
   "main": "index.js",
   "scripts": {
