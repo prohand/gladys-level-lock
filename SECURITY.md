@@ -22,10 +22,21 @@ Include, when you can:
 The fix ships as a new version of the integration, and the advisory is published
 once users can update.
 
+## What the integration keeps
+
+- The email and password of the Level account, in the Gladys configuration of
+  the integration: the password also decrypts the key that signs the lock
+  commands. Only a derived value is sent to Level, never the password itself.
+- The Level session token, in `/data/level-session.json` (the integration's
+  own volume).
+
+Neither is ever written to the logs. A report showing otherwise is in scope.
+
 ## Scope
 
 In scope: the code of this repository and the Docker image it publishes.
 
 Out of scope: Gladys Assistant itself (report to
 [GladysAssistant/Gladys](https://github.com/GladysAssistant/Gladys/security)) and
-the third-party services and APIs this integration talks to.
+the third-party services and APIs this integration talks to (the Level cloud:
+report to Level Home Inc.).

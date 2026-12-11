@@ -1,10 +1,12 @@
 # Level Lock
 
-Serrures Level
+Lock, unlock and monitor your [Level](https://level.co) smart locks from [Gladys Assistant](https://gladysassistant.com), through the Level cloud: lock state, door open/closed, low battery, scene triggers and actions, and a dashboard widget.
 
-_Intégration Level Lock pour Gladys Assistant._
+> The Level cloud API is unofficial: it follows the notes of the Home Assistant
+> [Level Lock Cloud](https://github.com/dustyman145/ha-level-lock-cloud) integration
+> and may change without notice. Not affiliated with Level Home Inc.
 
-An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
+An external integration for Gladys, built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
 > Status: in development. Follow the progress in the [issues](https://github.com/prohand/gladys-level-lock/issues).
 
