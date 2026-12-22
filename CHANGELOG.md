@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-22
+
 ### Fixed
 
 - An error of Gladys during a scheduled refresh (restart, too many requests) no
@@ -37,5 +39,6 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, weather example and their manifest entries, tests and documentation.
 
-[Unreleased]: https://github.com/prohand/gladys-level-lock/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/prohand/gladys-level-lock/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/prohand/gladys-level-lock/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/prohand/gladys-level-lock/releases/tag/v1.1.0
