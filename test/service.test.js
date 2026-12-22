@@ -227,3 +227,20 @@ test('test_connection lists the locks', async () => {
   const service = await startService(createFakeLevel(), createFakeGladys());
   assert.equal((await service.testConnection()).en, 'Connected: 1 lock(s) (Front Door).');
 });
+
+test('a Gladys that refuses a scheduled publication stops nothing, the next one comes', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const gladys = createFakeGladys();
+  const service = await startService(createFakeLevel(), gladys);
+  t.after(() => service.stop());
+  const refused = t.mock.method(gladys, 'publishChangedStates', async () => {
+    throw new Error('Gladys is restarting');
+  });
+  service.schedule();
+  for (const calls of [1, 2]) {
+    t.mock.timers.tick(service.config.poll_frequency * 1000);
+    // The runner fails the test on an unhandled rejection.
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(refused.mock.callCount(), calls);
+  }
+});

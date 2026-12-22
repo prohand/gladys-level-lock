@@ -111,7 +111,13 @@ export class LevelService {
   schedule() {
     clearTimeout(this.timer);
     this.timer = setTimeout(async () => {
-      await this.refresh();
+      try {
+        await this.refresh();
+      } catch (err) {
+        // Gladys refused a publication (restart, too many requests). Nobody
+        // awaits this timer: the error would stop the container.
+        logger.warn(`Refresh interrupted: ${err.message}`);
+      }
       if (this.status !== STATUS.TWO_FACTOR && this.status !== STATUS.NOT_CONFIGURED) {
         this.schedule();
       }
